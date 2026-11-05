@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.vite/
+*.log
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel/
+.checks/
+.pnpm-store/
