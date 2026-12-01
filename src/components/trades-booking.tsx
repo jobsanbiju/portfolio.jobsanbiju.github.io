@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { emailLink } from "@/content/site";
+import Link from "next/link";
 
 export function BookCallButton({ autoFocus = false }: { autoFocus?: boolean }) {
  const [state, setState] = useState<"idle" | "loading" | "error">("idle");
@@ -29,7 +30,7 @@ export function BookCallButton({ autoFocus = false }: { autoFocus?: boolean }) {
    if (active.current) setState("error");
   }
  }
- return <div className="book-call-control"><button autoFocus={autoFocus} type="button" className="trades-service-cta" aria-busy={state === "loading"} onClick={() => void openCalendar()}>{state === "loading" ? "Opening calendar…" : state === "error" ? "Try calendar again" : "Book a call"} <span aria-hidden="true">↗</span></button>{state === "error" && <p role="status" className="booking-help">The calendar is taking longer than expected. Try again or <a href={emailLink("Book a trades consultation")}>email to arrange a call.</a></p>}</div>;
+ return <div className="book-call-control"><button autoFocus={autoFocus} type="button" className="trades-service-cta" aria-busy={state === "loading"} onClick={() => void openCalendar()}>{state === "loading" ? "Opening calendar…" : state === "error" ? "Try calendar again" : "Book a call"}</button><p className="booking-privacy">Opens Cal.com, which uses security cookies, to choose a time. <Link href="/privacy">Privacy</Link></p>{state === "error" && <p role="status" className="booking-help">The calendar is taking longer than expected. Try again or <a href={emailLink("Book a trades consultation")}>email to arrange a call.</a></p>}</div>;
 }
 export function TradesBooking() {
  return <div className="trades-booking"><BookCallButton /><p className="trades-call-duration">15-minute phone call.</p><p className="trades-booking-email">Prefer email? <a href={emailLink("Video for my trade business")}>Reach out</a></p></div>;

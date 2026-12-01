@@ -2,6 +2,7 @@ import { TradesBooking } from "./trades-booking";
 import { ServiceFilm } from "./service-film";
 import { ServiceEnquiry } from "./service-enquiry";
 import { TradesFilm } from "./trades-film";
+import Link from "next/link";
 
 export function TradesPage() {
  return <article className="trades-page" id="trades-top">
@@ -30,6 +31,6 @@ export function TradesPage() {
    </fieldset>
   </section>
   <section id="trades-contact" className="trades-contact-strip" aria-labelledby="trades-contact-title"><div><h2 id="trades-contact-title">Have a job in mind?</h2><p>Tell me what you do and what you&#39;ve got coming up.</p></div><TradesBooking /></section>
-  <footer className="trades-footer"><span>Video marketing &amp; production</span><a href="https://jobsanbiju.com">By Job San Biju ↗</a></footer>
+  <footer className="trades-footer"><span>Video marketing &amp; production</span><Link href="/privacy">Privacy</Link><a href="https://jobsanbiju.com">By Job San Biju</a></footer>
  </article>;
 }
