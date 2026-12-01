@@ -1,4 +1,11 @@
 @import "tailwindcss";
+
+.cinema-footer { position:absolute; left:20px; bottom:12px; font-size:.625rem; }
+.cinema-footer a { display:inline-flex; min-height:44px; min-width:44px; align-items:center; padding-inline:8px; text-shadow:0 1px 4px #000; }
+.about-love { display:flex; justify-content:center; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+.about-love a { display:inline-flex; min-height:44px; align-items:center; font-family:"Manrope Variable",sans-serif; font-style:normal; font-size:.875rem; text-decoration:underline; text-underline-offset:.25em; }
+.booking-privacy { max-width:28ch; font-size:.875rem; line-height:1.5; margin-top:.75rem; color:#c8d0d1; }
+.booking-privacy a { text-decoration:underline; text-underline-offset:.2em; }
 @theme { --font-sans: "Manrope Variable", sans-serif; --color-paper: #efede6; --color-ink: #23251f; --color-accent: #b33c27; }
 :root { --paper:#efede6; --ink:#23251f; --muted:#62645b; --line:#c9cac0; --accent:#b33c27; }
 * { box-sizing:border-box; }
@@ -115,8 +122,8 @@ body:has(.cinema-home) { background:#101b21; }
 .nature-frame { position:relative; aspect-ratio:16/9; background:#24311a; }
 .nature-frame>video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .cinema-title { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:5%; text-align:center; }
-.cinema-title h1 { color:#fff; font-family:"Manrope Variable",sans-serif; font-weight:300; font-size:clamp(35px,7.6vw,150px); letter-spacing:-.055em; line-height:1.05; white-space:nowrap; transform:scaleX(1.55); margin:0; text-shadow:0 2px 18px rgb(0 0 0 / 12%); }
-.cinema-title p { font-weight:350; font-size:clamp(14px,2.2vw,44px); letter-spacing:-.06em; line-height:1.3; margin-top:12px; transform:scaleX(1.45); }
+.cinema-title h1 { color:#fff; font-family:"Manrope Variable",sans-serif; font-weight:300; font-size:clamp(35px,7.6vw,150px); letter-spacing:-.055em; line-height:1.05; white-space:nowrap; transform:scaleX(1.55); margin:0; text-shadow:0 1px 3px #000,0 2px 18px rgb(0 0 0 / 65%); }
+.cinema-title p { font-weight:350; font-size:clamp(14px,2.2vw,44px); letter-spacing:-.06em; line-height:1.3; margin-top:12px; transform:scaleX(1.45); text-shadow:0 1px 3px #000,0 2px 12px rgb(0 0 0 / 65%); }
 .cinema-nav { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:40px; }
 .cinema-nav a { font-size:clamp(13px,1.7vw,34px); font-weight:750; text-transform:uppercase; letter-spacing:0; padding-block:12px; white-space:nowrap; text-shadow:0 2px 8px #071016; }
 .cinema-nav a:hover { text-decoration:underline; text-underline-offset:8px; }
@@ -590,7 +597,8 @@ body:has(.trades-page) { background:#191c1c; }
 }
 
 .skip-link:not(:focus) { clip-path:inset(50%); pointer-events:none; }
-.maintenance { min-height:100svh; background:#191e17; color:#f0eddf; padding:clamp(2rem,8vw,8rem); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:2rem; }
-.maintenance p { text-transform:uppercase; letter-spacing:.12em; }
-.maintenance h1 { font:500 clamp(2.25rem,6vw,5.5rem)/1.08 "Manrope Variable",sans-serif; max-width:19ch; text-wrap:balance; }
-.maintenance a { text-decoration:underline; text-underline-offset:.3em; padding-block:.6rem; }
+
+/* Privacy follows About's quiet palette and type, with only the essential copy. */
+.privacy-page .privacy-copy { width:min(100%,36rem); max-width:none; margin-block:clamp(2rem,8svh,5rem) 3rem; }
+.privacy-copy p:first-of-type { color:var(--about-text); }
+.privacy-copy a { color:var(--about-accent); text-decoration:underline; text-underline-offset:.2em; }
